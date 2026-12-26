@@ -6,7 +6,7 @@ import {initialComments,addReportComment,editReportComment,assignReportOwner,sav
 import {supabaseEnabled,supabaseAuth,sbIdentity,supabaseCookies,clearSupabaseCookies,authCookies,authRoute} from './supabase-auth.js';
 import {accountRoles,canEdit,canFollowup,hasPermission,canAct} from './public/access.js';
 import {correctReport} from './public/report-edit.js';
-import {meterStatus,meterReportError,validSchedule,stockholmDate} from './public/meter.js';
+import {meterStatus,meterReportError,validSchedule,validReading,stockholmDate} from './public/meter.js';
 import {modelImages,defaultModelImage,validImageLabels} from './public/vehicle-images.js';
 import {normalizeFleet,vehicleUnit} from './public/fleet.js';
 import {activeEquipment,validEquipment,validCatalog,equipmentFor,validEquipmentOrder} from './public/equipment.js';
@@ -88,7 +88,7 @@ export async function handleApi(request,env){
  const repeated=await resolveRepeatInputs(db,c);if(repeated.error)return json(409,{error:repeated.error});
  const required=[...(checks.some(([k])=>(k.startsWith('extra')||k.startsWith('e_'))&&c[k]==='Skall repareras')?['extraComment']:[]),...(['Service','Annat'].includes(c.alcohol)?['alcoholComment']:[]),...(c.carStatus==='Fel'&&!questionsFor(v,cfg,'vehicleStatus').some(q=>['Fel','Avvikelse'].includes(c[q.id]))?['carComment']:[]),...(c.service?['serviceComment']:[])];
  for(const [key] of checks)if(c[key]==='Avvikelse')required.push('note_'+key);
- if(required.some(k=>typeof c[k]!=='string'||!c[k].trim())||(c.service&&!['Service','Inspektion','Reparation'].includes(c.serviceType))||(c.meter&&(!['km','timmar'].includes(c.unit)||c.reading===''||!Number.isFinite(Number(c.reading))||Number(c.reading)<0)))return json(400,{error:'Kommentar, service eller mätarställning saknas.'});
+ if(required.some(k=>typeof c[k]!=='string'||!c[k].trim())||(c.service&&!['Service','Inspektion','Reparation'].includes(c.serviceType))||(c.meter&&!validReading(c)))return json(400,{error:'Kommentar, service eller mätarställning saknas.'});
  if(Object.values(c).some(v=>!['string','boolean'].includes(typeof v))||Object.values(c).some(v=>typeof v==='string'&&v.length>5000))return json(400,{error:'Ogiltigt kontrollkort.'});
  const id=c.id;if(typeof id!=='string'||!/^[a-f0-9-]{36}$/i.test(id))return json(400,{error:'Ogiltigt kortnummer.'});
  const meterError=meterReportError(c,cfg,(await db.prepare("SELECT data FROM cards WHERE json_extract(data,'$.meter')=1").all()).map(r=>JSON.parse(r.data)));if(meterError)return json(400,{error:meterError});

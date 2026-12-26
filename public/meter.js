@@ -3,7 +3,7 @@ const stockholmFormatter=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Stock
 export const stockholmDate=(now=new Date())=>stockholmFormatter.format(now);
 export function validDate(value){try{return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&new Date(value+'T12:00:00Z').toISOString().slice(0,10)===value}catch{return false}}
 export function validSchedule(rows){try{return Array.isArray(rows)&&rows.length<=120&&new Set(rows.map(r=>r.date?.slice(0,7))).size===rows.length&&rows.every(r=>r&&Object.keys(r).every(k=>['date','comment'].includes(k))&&validDate(r.date)&&typeof r.comment==='string'&&r.comment.length<=1000)}catch{return false}}
-export function validReading(card){return card.meter===true&&card.reading!==''&&card.reading!==undefined&&Number.isFinite(Number(card.reading))&&Number(card.reading)>=0&&['km','timmar'].includes(card.unit)}
+export function validReading(card){return card.meter===true&&(typeof card.reading==='number'||typeof card.reading==='string'&&card.reading.trim()!=='')&&Number.isFinite(Number(card.reading))&&Number(card.reading)>=0&&['km','timmar'].includes(card.unit)}
 export function meterStatus(config,cards,today=stockholmDate()){
  const eligible=config.vehicles.filter(v=>!(config.hiddenVehicles||[]).includes(v[0])&&rulesFor(v,config).meter),eligibleIds=new Set(eligible.map(v=>v[0]));
  const schedule=config.meterSchedule||[],byPeriod=new Map(schedule.map(row=>[row.date.slice(0,7),row])),readings=new Map();

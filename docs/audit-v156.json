@@ -1,0 +1,32 @@
+{
+  "baseVersion": "9bc1567a-c968-42e9-a64c-a8231c167160",
+  "status": "uploaded-inactive-awaiting-approval",
+  "changes": {
+    "public/meter.js": {
+      "before": "4971f5ea4d7b217a48493d1442dcabdefc6eb12426906a0f4746ae269124dcef",
+      "after": "b7cc228f888b1814fe18495113aed502a225892261161a670d8f9f3687004279"
+    },
+    "cloudflare-worker.js": {
+      "before": "4b1f49e0237a93d991f8aec36ea03cfe984f23869e8ca031e4e38effe1f20cb3",
+      "after": "18b7a6feee11e5c56ca16a8f70d35dca0b2e9050227e0f7e61c6102c330d2695"
+    }
+  },
+  "candidateVersion": "5817c394-fd4a-4d95-aa76-7654076b2511",
+  "candidateNumber": 157,
+  "activeVersion": "9bc1567a-c968-42e9-a64c-a8231c167160",
+  "activeNumber": 156,
+  "testsPassed": 53,
+  "productionAggregate": {
+    "meterReports": 238,
+    "malformedMeterValues": 0,
+    "databaseModified": false
+  },
+  "supabase": {
+    "project": "hbmxmhwxtmqomkjbmmwp",
+    "securityCheck": "complete",
+    "finding": "auth_leaked_password_protection",
+    "severity": "warning",
+    "enabled": false,
+    "settingsModified": false
+  }
+}
