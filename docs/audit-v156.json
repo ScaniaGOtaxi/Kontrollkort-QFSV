@@ -1,6 +1,6 @@
 {
   "baseVersion": "9bc1567a-c968-42e9-a64c-a8231c167160",
-  "status": "uploaded-inactive-awaiting-approval",
+  "status": "published-user-approved",
   "changes": {
     "public/meter.js": {
       "before": "4971f5ea4d7b217a48493d1442dcabdefc6eb12426906a0f4746ae269124dcef",
@@ -13,8 +13,8 @@
   },
   "candidateVersion": "5817c394-fd4a-4d95-aa76-7654076b2511",
   "candidateNumber": 157,
-  "activeVersion": "9bc1567a-c968-42e9-a64c-a8231c167160",
-  "activeNumber": 156,
+  "activeVersion": "5817c394-fd4a-4d95-aa76-7654076b2511",
+  "activeNumber": 157,
   "testsPassed": 53,
   "productionAggregate": {
     "meterReports": 238,
@@ -28,5 +28,11 @@
     "severity": "warning",
     "enabled": false,
     "settingsModified": false
-  }
+  },
+  "activePercentage": 100,
+  "productionDeployment": "2bc61c26-788e-4fb2-8644-095b30defd03",
+  "publishedAt": "2026-12-26T13:29:00.213175Z",
+  "rollbackVersion": "9bc1567a-c968-42e9-a64c-a8231c167160",
+  "githubPullRequest": 6,
+  "githubMergeCommit": "c190c421ece172b4958cbf20673df8b42035c9ba"
 }

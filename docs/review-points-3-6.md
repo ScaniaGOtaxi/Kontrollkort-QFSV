@@ -51,6 +51,6 @@ Avgränsning: provideranrop i funktionstesterna är simulerade; inga verkliga l�
 
 - 53 automatiska tester godkända.
 - Webbläsartester för fyra roller, eget/annans innehåll, filter, hämtad export, mätarbevakningsfel och obligatorisk åtgärdskommentar godkända.
-- Mätarrättningen finns i **inaktiv version 157**, `5817c394-fd4a-4d95-aa76-7654076b2511`, verifierad mot basversionen. Bara meter.js-resursen och de två avsedda servermodulerna ändras; andra resurser och bindningar bevaras.
-- Version 156 är fortsatt aktiv. Inga databasmigreringar, produktionsrapportändringar, lösenordsbyten eller Supabase-inställningsändringar utfördes.
-- Version 157 behöver godkännande före aktivering. Återställningsversion är 156, `9bc1567a-c968-42e9-a64c-a8231c167160`.
+- Mätarrättningen är efter användarens godkännande publicerad i **aktiv version 157**, `5817c394-fd4a-4d95-aa76-7654076b2511`, verifierad mot basversionen. Bara meter.js-resursen och de två avsedda servermodulerna ändras; andra resurser och bindningar bevaras.
+- Version 157 är verifierad aktiv med 100 procent av trafiken. Inga databasmigreringar, produktionsrapportändringar, lösenordsbyten eller Supabase-inställningsändringar utfördes.
+- Version 157 publicerades efter godkännande den 26 december 2026 kl. 13:29 UTC. GitHub PR #6 är sammanslagen till huvudgrenen. Återställningsversion är 156, `9bc1567a-c968-42e9-a64c-a8231c167160`.
