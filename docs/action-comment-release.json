@@ -2,7 +2,7 @@
   "worker": "kon",
   "baseVersion": "e1823862-65ac-4af5-9ec8-2c06641c03e2",
   "baseNumber": 155,
-  "status": "uploaded-inactive-awaiting-publication-approval",
+  "status": "published-user-approved",
   "changes": {
     "public/admin.js": {
       "before": "064ac13dedbc356e4f09cbf60b556caa90fd3fed640e6201d37333b3879eb7d8",
@@ -28,5 +28,12 @@
   },
   "candidateVersion": "9bc1567a-c968-42e9-a64c-a8231c167160",
   "candidateNumber": 156,
-  "rollbackVersion": "e1823862-65ac-4af5-9ec8-2c06641c03e2"
+  "rollbackVersion": "e1823862-65ac-4af5-9ec8-2c06641c03e2",
+  "activeVersion": "9bc1567a-c968-42e9-a64c-a8231c167160",
+  "activeNumber": 156,
+  "activePercentage": 100,
+  "productionDeployment": "ac33c237-a98a-4c7a-9a9c-eb72c8229e73",
+  "publishedAt": "2026-12-26T13:02:33.363719Z",
+  "githubPullRequest": 5,
+  "githubMergeCommit": "90069d13d7c2840a5a6a1baabda27c12ff2d7011"
 }

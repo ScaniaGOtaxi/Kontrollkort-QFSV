@@ -8,6 +8,4 @@ Servern kontrollerar kravet även vid direkta API-anrop och i den äldre vägen 
 
 `npm test` kör enhets- och åtkomsttester och verifierar synkroniserad källkod samt byggda resurser. Valfria webbläsartester finns i `scripts/qa/`. De använder endast exempeldata på localhost, kräver Playwright och kan köras med `QFSV_PLAYWRIGHT_MODULE` som modulsökväg och `QFSV_CHROMIUM` som körbar webbläsare. Exempel: `node scripts/qa/browser-check.mjs`. De andra skripten kontrollerar statusfilter och mätarverifiering.
 
-Denna ändring är förberedd för granskning. GitHub-grenen och en inaktiv Cloudflare-version aktiverar inget i produktion. Publicering sker separat efter godkännande. Återställningsversion är 155, `e1823862-65ac-4af5-9ec8-2c06641c03e2`.
-
-Cloudflare-kandidat: version 156, `9bc1567a-c968-42e9-a64c-a8231c167160`. Uppladdad och verifierad men inte aktiverad. Version 155 är fortfarande aktiv.
+Publicerad efter användarens godkännande den 26 december 2026. Cloudflare-version 156, `9bc1567a-c968-42e9-a64c-a8231c167160`, är verifierad aktiv med 100 procent av trafiken. Distribution: `ac33c237-a98a-4c7a-9a9c-eb72c8229e73`. GitHub PR #5 är sammanslagen till huvudgrenen. Återställningsversion är 155, `e1823862-65ac-4af5-9ec8-2c06641c03e2`. Ingen databasmigrering utfördes.
