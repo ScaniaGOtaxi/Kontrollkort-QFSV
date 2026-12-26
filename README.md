@@ -1,41 +1,26 @@
 # Kontrollkort QFSV
 
-Svensk mobilanpassad webbapp baserad på det bifogade 24-sidiga kontrollkortet. Kräver Node.js 20 eller senare. Inga externa paket eller externa webbtjänster behövs.
+Produktionsappen körs på https://kon.qfsv.workers.dev/ i Cloudflare Worker `kon`. Denna gren återställer versionshanterad källkod från den aktiva versionen 155 (`e1823862-65ac-4af5-9ec8-2c06641c03e2`). Äldre huvudgren var en fristående prototyp och ska inte användas som publiceringsunderlag.
 
-## Kör lokalt
+## Kör och testa
+
+Node.js 24 eller senare krävs. Inga paket behövs för enhetstester eller byggsteget.
 
 ```sh
-cd /workspace/Kontrollkort-QFSV
-npm start
+npm test
+npm run build:worker
 ```
 
-Servern använder port 3000 (eller miljövariabeln PORT). `npm test` kör tester av fordonens kontroll- och utrustningsdata. Ingen byggprocess krävs.
+Byggsteget skapar `build/worker/` med servermoduler och inbäddade publika resurser. Det laddar inte upp eller aktiverar något. `npm start` kör endast en statisk lokal förhandsvisning på port 3000; den ersätter inte Workers API, D1 eller Supabase och kan inte användas för att verifiera inloggning eller synkroniserad rapportering.
 
-## Funktioner
+## Struktur och drift
 
-- Elva fordon med bilder och registrerings-/maskinnummer från PDF-underlaget.
-- Förare, datum, daglig tillsyn, valfri veckokontroll och extrautrustning.
-- Alkolås och fordonsstatus för lastbil/bil, service, reparation, inspektion och mätarställning.
-- Obligatoriska svar, kommentar vid reparationsbehov för utrustning, granskning före sparande.
-- Automatiskt lokalt utkast, historik, textexport, JSON-export och utskrift/PDF.
+- `public/`: webbläsarkod, gränssnitt och bilder från den aktiva appen.
+- `cloudflare-worker.js`, `cloudflare-auth.js`, `supabase-auth.js`, `backend/`: serverkod från samma aktiva version.
+- `worker-modules/`: exakt servervariant där den aktiva servermodulen skiljer sig från motsvarande webbläsarfil. Byggsteget placerar varianten på ursprunglig modulsökväg, utan att ändra publik resurs.
+- `docs/cloudflare-baseline.json`: kontrollsummor för återställda filer och basversion för jämförelse och återställning.
+- `test/`: isolerade tester med exempeldata. Testerna skriver aldrig till produktionsdatabasen.
 
-## Avgränsningar och tolkningar
+Rapporter och konfiguration ligger i befintlig D1, inloggning använder befintlig autentisering. Obligatoriska bindningar heter `DB`, `BOOTSTRAP_TOKEN`, `REPORT_SHEET_ENABLED`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` och `SUPABASE_SECRET_KEY`. Hemliga värden och produktionsdata ingår inte i repot. Behåll befintliga bindningar, hemligheter och kompatibilitetsdatum `2026-11-07` vid en framtida versionsuppladdning.
 
-All lagring sker i localStorage i aktuell webbläsare. Det finns ingen serverdatabas, inloggning, synkronisering eller automatisk avisering till arbetsledningen. Rensad webbläsardata tar bort korten. Exportera regelbundet; JSON-import ingår inte ännu. Servern är avsedd för utveckling och ska inte exponeras som produktionssystem för personuppgifter.
-
-PDF:ens hoppanvisningar är delvis motsägelsefulla (bland annat New Holland, Scania och truckar). Appen använder ett sammanhängande flöde: fordonsanpassad daglig tillsyn, valfri veckokontroll, valfri utrustning från valt utrustningsfordon, alkolås/fordonsstatus för bil och lastbil, sedan service och mätarställning. Uppgifter om service leder inte förbi frågan om mätarställning. För lastbil används fordonsstatus eftersom underlaget saknar separat daglig lastbilsmatris. Utrustning för bil hanteras i fordonsstatus. Beteckningen LMW DCG200 12LB följer formulärtexten; bildens maskinnummer är Kalmar 8501. Några rader i PDF:en överlappar och utrustningsbeteckningar behöver stämmas av före verksamhetsbruk.
-
-## Verifiering
-
-Datatester körs med `npm test`. Ett webbläsartest i utvecklingsmiljön har verifierat Hako med daglig tillsyn, veckokontroll, utrustningsfel och mätarställning samt Scania med alkolåsservice, fordonsfel och reparation. Sparande, historik efter omladdning och mobilvy har kontrollerats.
-
-## GitHub Pages
-
-Appen använder relativa filsökvägar och fungerar under `/Kontrollkort-QFSV/`.
-
-1. Lägg projektfilerna i GitHub-repot `ScaniaGOtaxi/Kontrollkort-QFSV` på grenen `main`, inklusive `.github/workflows/pages.yml`.
-2. Öppna repots **Settings → Pages**. Välj **GitHub Actions** under **Build and deployment → Source**.
-3. Öppna **Actions → Publicera Kontrollkort QFSV → Run workflow**, välj `main` och starta. Framtida ändringar på `main` publiceras automatiskt.
-4. När körningen är grön visas den publicerade länken i körningen och under Settings → Pages. Förväntad standardadress: `https://scaniagotaxi.github.io/Kontrollkort-QFSV/`. Adressen är inte aktiv förrän publiceringen lyckats.
-
-Endast `public/` publiceras som webbplats. Fordonsbilder och den inbyggda förarlistan blir tillgängliga för webbplatsens besökare. Kontrollkort och utkast stannar i respektive webbläsare. GitHub Pages tillgänglighet för privata repos beror på GitHub-abonnemanget. Ingen GitHub-publicering genomförs av lokal konfiguration.
+GitHub-synkronisering aktiverar ingen Cloudflare-version. Publicering sker separat efter uttryckligt godkännande. Hämta alltid först aktiv version, jämför med källkoden och bevara alla orelaterade resurser och inställningar. Basversion 155 finns kvar för återställning; ingen databasåterställning eller migrering behövs för källkodssynkroniseringen.
