@@ -1,6 +1,6 @@
 {
   "baseVersion": "14eda01d-160e-4dbf-8c42-9f527e6471d7",
-  "status": "prepared-not-published",
+  "status": "published-user-approved",
   "changes": {
     "public/fluids-admin.js": {
       "before": "59a969fe52dc4f9853b49b1ca46127b732b948ffba48360b1993e4d94623066f",
@@ -28,5 +28,8 @@
       "/fluids-admin.js"
     ],
     "activeVersionUnchanged": true
-  }
+  },
+  "deploymentId": "cbd97a07-7546-49af-81f4-d1d4dd0a51c1",
+  "publishedAt": "2026-12-29T11:22:52.501634Z",
+  "mergeCommit": "68c4308ff31ca18832600b91ff06c24403113cb0"
 }
