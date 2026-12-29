@@ -1,3 +1,5 @@
+> Detta är det ursprungliga fristående granskningsutkastet. Den nya, integrerade funktionen i befintlig app beskrivs i [docs/fluids-integration.md](../../docs/fluids-integration.md). Produktion är ännu inte ändrad.
+
 # Utkast: Oljor, vätskor & smörjning
 
 Första interaktiva förslaget till en flik under Fordonsinställningar. Fristående från produktion: inga ändringar i befintliga menyer, rapporter, databas, konton eller Cloudflare-versioner. Läget Admin/Förare i prototypen är en visningsväxel, inte en implementerad behörighetsgräns.

@@ -1,0 +1,63 @@
+{
+  "baseVersion": "5817c394-fd4a-4d95-aa76-7654076b2511",
+  "status": "uploaded-inactive-awaiting-schema-and-publication-approval",
+  "changes": {
+    "cloudflare-worker.js": {
+      "before": "18b7a6feee11e5c56ca16a8f70d35dca0b2e9050227e0f7e61c6102c330d2695",
+      "after": "a32c049cc7b428648acf451677e398d57ad87a009791f18251c22f1d3eaee24f"
+    },
+    "public/admin.js": {
+      "before": "923a8630ac112d3aa32b7571b5cfe27ea652f322c17a7c834e771639b604c42b",
+      "after": "3b1a3f9bf98986e0ba11a7884fb81cdd7ae0d989c46246dfd02a393fac094938"
+    },
+    "public/app.js": {
+      "before": "73cfeb5313641b22e57f35bc6dbdc71706251e0eb382dae635b6fc57e55e2244",
+      "after": "5c7507d4e0704ccacf7b494d01267f31174f8ffb7e5d44c04b2e5e8c36059293"
+    },
+    "public/admin.html": {
+      "before": "03e198b099576f29349067ecd6bb8fc41d1287df96bf21fb66756b8741d46433",
+      "after": "95f2e2c191e4b69164f64137cd37026e8bd761960538e3846f98ec94b1c2a205"
+    },
+    "public/index.html": {
+      "before": "c08d8f3ab0a3844e50006ea136944464ee434fa987618d67283ee00ac01a9118",
+      "after": "e180f9c450a02079f270d66b7a7cfd61215cd5cb54a001c0e391b7035a4cc856"
+    },
+    "public/menu-layout.js": {
+      "before": "161650790ba94a463279ee941b4f49420c82250d535e27b485616de9cb3df30c",
+      "after": "cce4e90560bd1133cdede7f9dd542a6067fc3c98777f44656b8c23f72908e374"
+    }
+  },
+  "newFiles": {
+    "backend/fluids.js": "69e61a014c4110aa65201e6c52f6c96d92b5647e4a6bb9042a028fe90df7c6f5",
+    "public/fluid-data.js": "0b532dfb3ccfa8b03ca0ffb5112819cd59757784f63219ba4dcab2946b7d69a4",
+    "public/fluids.js": "3c5c8967d70a8cd58616863f85bd826d4dcf3ebaf0b0169ef4173dd16cba765f",
+    "public/fluids-admin.js": "59a969fe52dc4f9853b49b1ca46127b732b948ffba48360b1993e4d94623066f",
+    "public/fluids-viewer.js": "4e2f7af068f4e77829b31add96f054a12cf1eb0d24b7ef3481fc04772d4d5183",
+    "public/fluids.css": "e7f25c44a040f9ef4f0e98ccc6f5db0c209e78a87cb1e9034ab9488af6291b09",
+    "public/equipment-wasa-300.webp": "b2afe13bb573411d70e1a95e9293bf62e78095da2a07277a9d0147471826d671",
+    "public/equipment-bygelvagn.webp": "3724785db808362c505893cdfad48393932417e502f51833fc734f1669902153",
+    "migrations/001_fluid_profiles.sql": "d9248bf99c4eebae2fbadbe9a19f4a9f45a9560c139d76929e8ce7065c1e2d95"
+  },
+  "newPublicFiles": [
+    "public/fluid-data.js",
+    "public/fluids.js",
+    "public/fluids-admin.js",
+    "public/fluids-viewer.js",
+    "public/fluids.css",
+    "public/equipment-wasa-300.webp",
+    "public/equipment-bygelvagn.webp"
+  ],
+  "schemaApplied": false,
+  "schemaFile": "migrations/001_fluid_profiles.sql",
+  "testsPassed": 66,
+  "newWorkerModules": [
+    "backend/fluids.js",
+    "public/fluids.js",
+    "public/fluid-data.js"
+  ],
+  "existingTablesModified": false,
+  "existingSettingsRewritten": false,
+  "candidateVersion": "14eda01d-160e-4dbf-8c42-9f527e6471d7",
+  "candidateNumber": 158,
+  "rollbackVersion": "5817c394-fd4a-4d95-aa76-7654076b2511"
+}
