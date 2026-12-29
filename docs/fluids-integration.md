@@ -19,7 +19,7 @@ Befintliga funktioner behålls: kontrollflöde, anonym rapportinlämning, rappor
 
 `migrations/001_fluid_profiles.sql` skapar endast två nya tabeller: `qfsv_fluid_profiles` och `qfsv_fluid_images`. Den innehåller ingen ALTER, UPDATE, DELETE eller DROP på befintliga tabeller. Inget i körande Worker skapar/migrerar lagring automatiskt.
 
-Den publika konfigurationsfunktionen och befintliga inställningsskrivningar är oförändrade; därför används inga nya fält i den gamla inställningstabellen. Bilder/metadata för den nya funktionen skriver bara till de nya tabellerna. Produktionsdatabasen har inte ändrats under förberedelsen. Migrationen ska tillämpas före aktivering av den nya versionen, efter publiceringsgodkännande.
+Den publika konfigurationsfunktionen och befintliga inställningsskrivningar är oförändrade; därför används inga nya fält i den gamla inställningstabellen. Bilder/metadata för den nya funktionen skriver bara till de nya tabellerna. Efter användarens publiceringsgodkännande skapades två tomma tabeller för den nya funktionen. Före/efterkontroll bekräftade att befintliga tabellscheman är oförändrade. Inga gamla tabeller eller rapporter skrevs om.
 
 ## Meny och layout
 
@@ -37,6 +37,4 @@ Den nya sidans CSS är avgränsad till nya klasser. Full bredd gäller nya flike
 
 ## Publicering och återställning
 
-Bas/återställningsversion är 157, `5817c394-fd4a-4d95-aa76-7654076b2511`. Ny version förbereds inaktiv. Migration och aktivering görs först efter användarens godkännande. Två nya tabeller kan lämnas kvar vid eventuell återgång; basversionen använder dem inte. Ingen radering av nya eller gamla data krävs för återställning.
-
-Förberedd och verifierad Cloudflare-kandidat: version 158, `14eda01d-160e-4dbf-8c42-9f527e6471d7`. Inte aktiverad. Produktionsschemat är ännu inte ändrat; de två nya tabellerna tillämpas först inför godkänd publicering.
+Bas/återställningsversion är 157, `5817c394-fd4a-4d95-aa76-7654076b2511`. Efter användarens godkännande skapades den separata lagringen och version 158 (`14eda01d-160e-4dbf-8c42-9f527e6471d7`) aktiverades med 100 procent trafik den 29 december 2026 kl. 07:49 UTC. Distribution: `c09109ff-65e6-4d59-8e18-68cbb35407f5`. GitHub PR #7 är sammanslagen. Befintliga tabellscheman verifierades oförändrade. De två nya tabellerna kan lämnas kvar vid eventuell återgång; basversionen använder dem inte. Ingen radering av nya eller gamla data krävs för återställning.

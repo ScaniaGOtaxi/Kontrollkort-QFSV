@@ -1,4 +1,4 @@
-> Detta är det ursprungliga fristående granskningsutkastet. Den nya, integrerade funktionen i befintlig app beskrivs i [docs/fluids-integration.md](../../docs/fluids-integration.md). Produktion är ännu inte ändrad.
+> Detta är det ursprungliga fristående granskningsutkastet. Den nya, integrerade funktionen i befintlig app beskrivs i [docs/fluids-integration.md](../../docs/fluids-integration.md). Den integrerade funktionen är efter användarens godkännande publicerad i version 158; filerna i denna katalog är fortfarande det ursprungliga fristående utkastet.
 
 # Utkast: Oljor, vätskor & smörjning
 

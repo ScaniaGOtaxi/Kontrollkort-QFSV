@@ -1,6 +1,6 @@
 {
   "baseVersion": "5817c394-fd4a-4d95-aa76-7654076b2511",
-  "status": "uploaded-inactive-awaiting-schema-and-publication-approval",
+  "status": "published-user-approved",
   "changes": {
     "cloudflare-worker.js": {
       "before": "18b7a6feee11e5c56ca16a8f70d35dca0b2e9050227e0f7e61c6102c330d2695",
@@ -47,7 +47,7 @@
     "public/equipment-wasa-300.webp",
     "public/equipment-bygelvagn.webp"
   ],
-  "schemaApplied": false,
+  "schemaApplied": true,
   "schemaFile": "migrations/001_fluid_profiles.sql",
   "testsPassed": 66,
   "newWorkerModules": [
@@ -59,5 +59,13 @@
   "existingSettingsRewritten": false,
   "candidateVersion": "14eda01d-160e-4dbf-8c42-9f527e6471d7",
   "candidateNumber": 158,
-  "rollbackVersion": "5817c394-fd4a-4d95-aa76-7654076b2511"
+  "rollbackVersion": "5817c394-fd4a-4d95-aa76-7654076b2511",
+  "activeVersion": "14eda01d-160e-4dbf-8c42-9f527e6471d7",
+  "activeNumber": 158,
+  "activePercentage": 100,
+  "productionDeployment": "c09109ff-65e6-4d59-8e18-68cbb35407f5",
+  "publishedAt": "2026-12-29T07:49:53.549704Z",
+  "githubPullRequest": 7,
+  "githubMergeCommit": "fb7be563f78ee31587e2472f7e3c92c8c5635d14",
+  "existingTableSchemasUnchanged": true
 }
