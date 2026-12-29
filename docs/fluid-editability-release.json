@@ -1,0 +1,32 @@
+{
+  "baseVersion": "14eda01d-160e-4dbf-8c42-9f527e6471d7",
+  "status": "prepared-not-published",
+  "changes": {
+    "public/fluids-admin.js": {
+      "before": "59a969fe52dc4f9853b49b1ca46127b732b948ffba48360b1993e4d94623066f",
+      "after": "0821054c291fbe5d6fc25bd08a16d9edeb650e2c4e629da1bcc7af9e50229273"
+    }
+  },
+  "scope": [
+    "All editor fields editable for every vehicle and equipment profile",
+    "Remove marked reference notice and Enligt underlag badge; retain confirmation and row-specific issues",
+    "No database or existing workflow changes"
+  ],
+  "candidateVersion": "7c1becf4-ca34-4785-822e-7325d2da762e",
+  "candidateNumber": 159,
+  "rollbackVersion": "14eda01d-160e-4dbf-8c42-9f527e6471d7",
+  "tests": [
+    "66 unit and integration tests passed",
+    "All 13 fields and confirmation checkbox saved and reloaded across 3 vehicle and 3 equipment profiles",
+    "Integrated browser checks: 320–1920px, access controls, anonymous submission, existing data unchanged"
+  ],
+  "verifiedCloudflareDiff": {
+    "modules": [
+      "cloudflare-assets.js"
+    ],
+    "assets": [
+      "/fluids-admin.js"
+    ],
+    "activeVersionUnchanged": true
+  }
+}
