@@ -1,0 +1,47 @@
+{
+  "baseVersion": "df8947c9-d8dd-4b68-b803-c6daabb68894",
+  "status": "prepared-not-published",
+  "changes": {
+    "public/admin.js": {
+      "before": "cab66bad9f19a7d30caef35c33043bf46e441698dfb4bde17ea44968913225e7",
+      "after": "fd1930925e5dd75b0401e7e8ea4203d20eb67ce8143e48adf291b1e77950fa73"
+    },
+    "cloudflare-worker.js": {
+      "before": "826120f507e50fd50a4504b755fe3867b2d4907d85368719853d5f83a10e9041",
+      "after": "f78eaadb48468707875ef6ac0220b9ab1790160e54712f0dc54159e87509398d"
+    },
+    "public/recurring.js": {
+      "before": "aa6d7c198c3569a8979ef8ebeb042db8570f7ee05c3b399558c0ccff50d1d21b",
+      "after": "867016052005e06ea192f12cbc00008f27836441c0d25025e3d0a15d8ed5e1dd"
+    },
+    "public/comment-history.js": {
+      "before": "b8c49f3ab5d1f1ae717f32f19c44339f72ead48f0b5b864ac3c87f7fc00af5a2",
+      "after": "1089d2c458ff9bf727430c94379ed074d499f0df06474c15d06ecd8be2401c12"
+    }
+  },
+  "scope": [
+    "Delete only selected report, atomically preserve linked deviations and their history in earliest surviving references",
+    "Require both delete and correct permissions plus explicit preserveLinked consent for linked source deletion",
+    "Keep dialog open on failure; retain existing protections for ordinary deletion",
+    "Exact received timestamps (Europe/Stockholm, seconds) shown separately from control date"
+  ],
+  "newFiles": {
+    "backend/report-deletion.js": "de4f507367fd79091dc42431a25e32b44a9baa20fee1fc9b8004afd27ccf784d"
+  },
+  "supersededInactiveVersion": {
+    "number": 161,
+    "id": "6697b6b1-068c-4efc-923a-9e846cbef9ee",
+    "reason": "User added exact timestamp requirement before publication"
+  },
+  "candidateVersion": "cb6dd438-4f94-4585-91f2-2378ce02a1e1",
+  "candidateNumber": 162,
+  "rollbackVersion": "df8947c9-d8dd-4b68-b803-c6daabb68894",
+  "tests": [
+    "76 unit/integration tests passed",
+    "Guarded transfer/deletion preserves survivors, field status, original comments/authors, comment edit history, correction history and event/comment links",
+    "Stale source/survivor/new incoming reference: no partial writes; transaction error: full rollback",
+    "Browser: cancel, selected-only linked deletion, unchanged survivor meter/date, visible inline failure, mobile width and ordinary deletion",
+    "Exact receipt seconds in Europe/Stockholm winter/summer and missing-time fallback"
+  ],
+  "productionWritesDuringTesting": false
+}

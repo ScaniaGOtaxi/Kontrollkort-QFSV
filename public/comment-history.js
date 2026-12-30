@@ -52,3 +52,5 @@ export async function assignReportOwner(db,id,body,actor,at=new Date().toISOStri
  const next={...original,ownerId:body.ownerId,editRevision:(original.editRevision||0)+1,ownershipHistory:[...(original.ownershipHistory||[]),{from:original.ownerId||null,to:body.ownerId,by:actor.email,actorId:actor.id,at,reason:body.reason.trim()}]};
  const changed=await db.prepare('UPDATE cards SET data=? WHERE id=? AND data=?').run(JSON.stringify(next),id,row.data);return changed.changes?{status:200,value:{...next,resolved:!!row.resolved,note:row.note}}:{status:409,error:'Rapporten ändrades samtidigt.'};
 }
+
+export function reportReceivedTime(value){if(typeof value!=='string'||!value.trim())return null;try{return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Stockholm',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date(value))}catch{return null}}
