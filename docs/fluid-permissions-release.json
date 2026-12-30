@@ -1,6 +1,6 @@
 {
   "baseVersion": "7c1becf4-ca34-4785-822e-7325d2da762e",
-  "status": "prepared-not-published",
+  "status": "published-user-approved",
   "changes": {
     "public/access.js": {
       "before": "222a0952b830879b8c63ffa1852c51c161657286a0fdbbf24709556dce899c47",
@@ -42,5 +42,8 @@
     "Browser: vehicle report link, add missing meter, persisted value/unit/period/history, delete confirmation",
     "Browser: 320–1920px shared fluids views and anonymous submission without fluid access"
   ],
-  "rollbackNote": "Version 159 does not recognize the new fluids override key. If any personal fluids overrides have been saved after activation, plan removal of that key from account_access overrides before reverting to 159; retain audit history. No account overrides were modified during preparation."
+  "rollbackNote": "Version 159 does not recognize the new fluids override key. If any personal fluids overrides have been saved after activation, plan removal of that key from account_access overrides before reverting to 159; retain audit history. No account overrides were modified during preparation.",
+  "deploymentId": "85d937db-1469-4b6c-af93-d346c0e7ade6",
+  "publishedAt": "2026-12-30T08:16:47.029231Z",
+  "mergeCommit": "edcaf97f09029fa68457441b3bb1462c504a4e60"
 }
