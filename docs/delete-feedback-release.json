@@ -1,6 +1,6 @@
 {
   "baseVersion": "df8947c9-d8dd-4b68-b803-c6daabb68894",
-  "status": "prepared-not-published",
+  "status": "published-user-approved",
   "changes": {
     "public/admin.js": {
       "before": "cab66bad9f19a7d30caef35c33043bf46e441698dfb4bde17ea44968913225e7",
@@ -43,5 +43,8 @@
     "Browser: cancel, selected-only linked deletion, unchanged survivor meter/date, visible inline failure, mobile width and ordinary deletion",
     "Exact receipt seconds in Europe/Stockholm winter/summer and missing-time fallback"
   ],
-  "productionWritesDuringTesting": false
+  "productionWritesDuringTesting": false,
+  "deploymentId": "6d11b161-0985-4f68-be05-cc184e48d726",
+  "publishedAt": "2026-12-30T09:07:13.339872Z",
+  "mergeCommit": "7cc01d40d44653a6083ff9d7c8382bd6b838c9bc"
 }
