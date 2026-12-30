@@ -1,0 +1,46 @@
+{
+  "baseVersion": "7c1becf4-ca34-4785-822e-7325d2da762e",
+  "status": "prepared-not-published",
+  "changes": {
+    "public/access.js": {
+      "before": "222a0952b830879b8c63ffa1852c51c161657286a0fdbbf24709556dce899c47",
+      "after": "5126403002919aa990e2136458776ffddb8135e05c7d350bc3ade9ff1ee4044f"
+    },
+    "public/app.js": {
+      "before": "5c7507d4e0704ccacf7b494d01267f31174f8ffb7e5d44c04b2e5e8c36059293",
+      "after": "f2fb640abae0852c8e0f832e89732c3be871473b39abcfa76e97182c380bb91e"
+    },
+    "public/fluids-admin.js": {
+      "before": "0821054c291fbe5d6fc25bd08a16d9edeb650e2c4e629da1bcc7af9e50229273",
+      "after": "3b0c395f8ea001bbeda79534f545eb8dfc50db08905e11772bf9f5fa1d1de48b"
+    },
+    "cloudflare-worker.js": {
+      "before": "a32c049cc7b428648acf451677e398d57ad87a009791f18251c22f1d3eaee24f",
+      "after": "826120f507e50fd50a4504b755fe3867b2d4907d85368719853d5f83a10e9041"
+    },
+    "public/report-edit.js": {
+      "before": "3005386ab3e1a482ca78dc864454d2170a594745e16628080d9527c6e468024e",
+      "after": "6c5ce6f875096bab7f1da533f151d0c24feda078b81dbbb30d2d1323ef1d95ee"
+    },
+    "public/admin.js": {
+      "before": "3b1a3f9bf98986e0ba11a7884fb81cdd7ae0d989c46246dfd02a393fac094938",
+      "after": "cab66bad9f19a7d30caef35c33043bf46e441698dfb4bde17ea44968913225e7"
+    }
+  },
+  "scope": [
+    "Dedicated fluids viewing permission assigned only by Superadmin; editing additionally requires settings",
+    "Existing correct/delete permissions cover all reports; add missing meter to a control via audited correction",
+    "Vehicle card links to all historical reports including meter-only reports",
+    "No database/schema migration or automatic report edits"
+  ],
+  "candidateVersion": "df8947c9-d8dd-4b68-b803-c6daabb68894",
+  "candidateNumber": 160,
+  "rollbackVersion": "7c1becf4-ca34-4785-822e-7325d2da762e",
+  "tests": [
+    "72 tests passed",
+    "Browser: Superadmin grants/revokes via account checkbox; read-only user; UI/API denial after revocation",
+    "Browser: vehicle report link, add missing meter, persisted value/unit/period/history, delete confirmation",
+    "Browser: 320–1920px shared fluids views and anonymous submission without fluid access"
+  ],
+  "rollbackNote": "Version 159 does not recognize the new fluids override key. If any personal fluids overrides have been saved after activation, plan removal of that key from account_access overrides before reverting to 159; retain audit history. No account overrides were modified during preparation."
+}
