@@ -1,0 +1,39 @@
+{
+  "baseVersion": "cb6dd438-4f94-4585-91f2-2378ce02a1e1",
+  "status": "prepared-not-published",
+  "changes": {
+    "public/admin.js": {
+      "before": "fd1930925e5dd75b0401e7e8ea4203d20eb67ce8143e48adf291b1e77950fa73",
+      "after": "fc2a0df3b2c2acc85b511b11e4d027a337196b4314523a456ebfbe3050171780"
+    },
+    "public/report-sheet.js": {
+      "before": "8ce8811b4f4cac398b507c342c085d73039958c69a94d4ff0da778688b8b7292",
+      "after": "0bf02d640894723a71168dd4000d4b9ee78b83f8ca60c6e1b66b2bd6c522081b"
+    }
+  },
+  "scope": [
+    "Delete action in spreadsheet report dialog reuses existing confirmation and protected card API",
+    "Reload selected sheet rows/count after deletion, preserve filters and sort, clear stale aggregate output",
+    "Exact received timestamp in spreadsheet report dialog",
+    "No backend, schema or permission model changes"
+  ],
+  "candidateVersion": "007d1407-86d2-4765-8211-7f22b00960a6",
+  "candidateNumber": 163,
+  "rollbackVersion": "cb6dd438-4f94-4585-91f2-2378ce02a1e1",
+  "tests": [
+    "76 unit/integration tests passed",
+    "Browser: delete button controlled by delete permission; sheet-only reader cannot delete",
+    "Browser: cancellation retains report dialog, linked deletion preserves survivor, filters/sort stay unchanged and count reloads",
+    "Browser: stale summary cleared, revoked permission shown in confirmation, mobile deletion",
+    "Browser: failed refresh after successful delete is reported accurately; manual refresh recovers"
+  ],
+  "verifiedDiff": {
+    "modules": [
+      "cloudflare-assets.js"
+    ],
+    "assets": [
+      "/admin.js",
+      "/report-sheet.js"
+    ]
+  }
+}
