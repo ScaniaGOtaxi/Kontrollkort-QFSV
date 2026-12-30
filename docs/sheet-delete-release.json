@@ -1,6 +1,6 @@
 {
   "baseVersion": "cb6dd438-4f94-4585-91f2-2378ce02a1e1",
-  "status": "prepared-not-published",
+  "status": "published-user-approved",
   "changes": {
     "public/admin.js": {
       "before": "fd1930925e5dd75b0401e7e8ea4203d20eb67ce8143e48adf291b1e77950fa73",
@@ -35,5 +35,8 @@
       "/admin.js",
       "/report-sheet.js"
     ]
-  }
+  },
+  "deploymentId": "87f7b487-7a9d-42fb-a7dc-6db02ae5fe78",
+  "publishedAt": "2026-12-30T09:26:38.357363Z",
+  "mergeCommit": "5c7b43f11e2f27052db48fd2aca07f3af5f0ff46"
 }
